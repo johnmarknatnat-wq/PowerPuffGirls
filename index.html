@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Grandoria — Luxury Redefined in Every Stay</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    
+    :root {
+      --green:    #2C4A3E;
+      --green-dk: #1A3028;
+      --green-lt: #3D6B5C;
+      --gold:     #C9A96E;
+      --cream:    #F7F3ED;
+      --text:     #1A1A1A;
+      --muted:    #6B7280;
+      --white:    #FFFFFF;
+      --nav-h:    72px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      background: var(--white);
+    }
+    h1,h2,h3,h4 { font-family: 'Cormorant Garamond', serif; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: var(--nav-h);
+      background: var(--green);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px;
+      box-shadow: 0 2px 20px rgba(0,0,0,.25);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem; font-weight: 600; letter-spacing: .05em;
+      color: var(--white); text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,.85); text-decoration: none;
+      font-size: .85rem; font-weight: 500; letter-spacing: .08em;
+      text-transform: uppercase; transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ─── BUTTONS ─── */
+    .btn {
+      display: inline-block; padding: 12px 28px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .82rem; font-weight: 500; letter-spacing: .08em;
+      text-transform: uppercase; text-decoration: none;
+      border-radius: 2px; cursor: pointer; border: none;
+      transition: all .25s;
+    }
+    .btn-primary   { background: var(--green);  color: var(--white); }
+    .btn-primary:hover { background: var(--green-lt); }
+    .btn-outline   { background: transparent; color: var(--white); border: 1.5px solid var(--white); }
+    .btn-outline:hover { background: rgba(255,255,255,.12); }
+    .btn-gold      { background: var(--gold); color: var(--white); }
+    .btn-gold:hover { background: #b8924f; }
+
+    /* ─── SECTION BASICS ─── */
+    section { padding: 90px 48px; }
+    .section-label {
+      font-size: .75rem; font-weight: 500; letter-spacing: .15em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem); font-weight: 300; line-height: 1.15;
+      color: var(--green-dk); margin-bottom: 16px;
+    }
+    .section-sub { font-size: 1rem; color: var(--muted); max-width: 520px; line-height: 1.7; }
+
+    /* ─── HERO ─── */
+    #home {
+      min-height: 100vh; padding: 0;
+      background: linear-gradient(135deg, var(--green-dk) 0%, var(--green) 60%, var(--green-lt) 100%);
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+    }
+    .hero-pattern {
+      position: absolute; inset: 0; opacity: .04;
+      background-image: repeating-linear-gradient(45deg,#fff 0,#fff 1px,transparent 0,transparent 50%);
+      background-size: 20px 20px;
+    }
+    .hero-inner {
+      position: relative; z-index: 2;
+      max-width: 1200px; margin: 0 auto; padding: 0 48px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+      width: 100%;
+    }
+    .hero-text { padding-top: 80px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2);
+      border-radius: 100px; padding: 6px 16px;
+      font-size: .75rem; letter-spacing: .1em; text-transform: uppercase;
+      color: rgba(255,255,255,.8); margin-bottom: 24px;
+    }
+    .hero-badge span { width:6px;height:6px;border-radius:50%;background:var(--gold);display:block; }
+    .hero-title {
+      font-size: clamp(2.6rem, 5vw, 4rem); font-weight: 300; line-height: 1.1;
+      color: var(--white); margin-bottom: 20px;
+    }
+    .hero-title em { font-style: italic; color: var(--gold); }
+    .hero-desc { font-size: 1rem; color: rgba(255,255,255,.72); line-height: 1.75; margin-bottom: 36px; max-width: 440px; }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 48px; }
+    .hero-amenities { display: flex; gap: 24px; flex-wrap: wrap; }
+    .amenity { display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,.75); font-size: .82rem; }
+    .amenity::before { content:'✓'; color: var(--gold); font-weight: 700; }
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 1px;
+      background: rgba(255,255,255,.12); border-radius: 8px; overflow: hidden;
+    }
+    .stat {
+      background: rgba(255,255,255,.06); padding: 28px 20px; text-align: center;
+      transition: background .2s;
+    }
+    .stat:hover { background: rgba(255,255,255,.1); }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem; font-weight: 600; color: var(--white);
+      display: block; line-height: 1;
+    }
+    .stat-lbl { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.5); margin-top: 6px; display: block; }
+
+    /* ─── ABOUT ─── */
+    #about { background: var(--cream); }
+    .about-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+    .about-img-wrap { position: relative; }
+    .about-img {
+      width: 100%; height: 480px; object-fit: cover; border-radius: 4px;
+      background: linear-gradient(160deg, var(--green) 0%, var(--green-lt) 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: rgba(255,255,255,.5);
+    }
+    .about-badge-card {
+      position: absolute; bottom: -24px; right: -24px;
+      background: var(--green); color: var(--white);
+      padding: 20px 28px; border-radius: 4px;
+      text-align: center;
+    }
+    .about-badge-card strong { font-family: 'Cormorant Garamond', serif; font-size: 2rem; display:block; }
+    .about-badge-card span { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; opacity: .75; }
+    .about-text { padding-top: 8px; }
+    .about-points { list-style: none; margin-top: 28px; display: flex; flex-direction: column; gap: 16px; }
+    .about-points li { display: flex; gap: 14px; align-items: flex-start; }
+    .about-points li::before {
+      content: ''; flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%;
+      background: var(--green); color: var(--white); display: flex; align-items: center; justify-content: center;
+      margin-top: 2px;
+    }
+    .about-icon {
+      width: 20px; height: 20px; border-radius: 50%; background: var(--green);
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 2px;
+      font-size: .65rem; color: var(--white);
+    }
+    .about-points p { color: var(--muted); font-size: .9rem; line-height: 1.6; }
+    .about-points strong { color: var(--text); display: block; margin-bottom: 2px; }
+
+    /* ─── ATTRACTIONS ─── */
+    #attractions { background: var(--white); }
+    .attract-header { max-width: 1200px; margin: 0 auto 48px; display: flex; justify-content: space-between; align-items: flex-end; }
+    .cards-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; }
+    .card {
+      border-radius: 6px; overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,.06);
+      transition: transform .3s, box-shadow .3s;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0,0,0,.12); }
+    .card-img {
+      height: 220px; width: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: rgba(255,255,255,.55);
+      letter-spacing: .08em;
+    }
+    .card-img-1 { background: linear-gradient(145deg,#2a5c4e,#4a8a72); }
+    .card-img-2 { background: linear-gradient(145deg,#3a5c7a,#5a8aaa); }
+    .card-img-3 { background: linear-gradient(145deg,#5c4a2a,#8a7250); }
+    .card-img-4 { background: linear-gradient(145deg,#4a2a5c,#7a5a8a); }
+    .card-img-5 { background: linear-gradient(145deg,#5c2a2a,#8a5050); }
+    .card-img-6 { background: linear-gradient(145deg,#2a4a5c,#507a8a); }
+    .card-body { padding: 22px; }
+    .card-tag { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; display: block; }
+    .card-title { font-size: 1.25rem; color: var(--green-dk); margin-bottom: 8px; }
+    .card-desc { font-size: .87rem; color: var(--muted); line-height: 1.65; margin-bottom: 16px; }
+    .card-link { font-size: .8rem; font-weight: 500; color: var(--green); text-decoration: none; letter-spacing: .06em; text-transform: uppercase; }
+    .card-link:hover { color: var(--gold); }
+
+    /* ─── GALLERY ─── */
+    #gallery { background: var(--green-dk); }
+    #gallery .section-title { color: var(--white); }
+    #gallery .section-sub { color: rgba(255,255,255,.6); }
+    .gallery-header { max-width: 1200px; margin: 0 auto 40px; }
+    .gallery-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 260px 260px;
+      gap: 12px;
+    }
+    .gal-item {
+      border-radius: 4px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif; font-size: .95rem;
+      letter-spacing: .08em; color: rgba(255,255,255,.4);
+      position: relative; cursor: pointer;
+      transition: filter .3s;
+    }
+    .gal-item:hover { filter: brightness(1.15); }
+    .gal-item:hover .gal-overlay { opacity: 1; }
+    .gal-item:first-child { grid-row: 1 / 3; }
+    .g1 { background: linear-gradient(135deg,#2a5c4e,#4a8a72); }
+    .g2 { background: linear-gradient(135deg,#3a5c7a,#5a8aaa); }
+    .g3 { background: linear-gradient(135deg,#5c4a2a,#8a7250); }
+    .g4 { background: linear-gradient(135deg,#4a2a5c,#7a5a8a); }
+    .g5 { background: linear-gradient(135deg,#5c2a2a,#8a5050); }
+    .gal-overlay {
+      position: absolute; inset: 0;
+      background: rgba(44,74,62,.7);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity .3s;
+    }
+    .gal-overlay span { color: var(--white); font-size: 2rem; }
+
+    /* ─── TABLE ─── */
+    #packages { background: var(--cream); }
+    .table-wrap { max-width: 1200px; margin: 0 auto; }
+    table { width: 100%; border-collapse: collapse; margin-top: 32px; }
+    thead tr { background: var(--green); color: var(--white); }
+    thead th { padding: 16px 20px; font-family: 'DM Sans', sans-serif; font-size: .8rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; text-align: left; }
+    tbody tr { border-bottom: 1px solid #e5e0d8; transition: background .2s; }
+    tbody tr:hover { background: rgba(44,74,62,.04); }
+    tbody td { padding: 16px 20px; font-size: .9rem; color: var(--text); }
+    .badge-pill {
+      display: inline-block; padding: 3px 12px; border-radius: 100px;
+      font-size: .72rem; font-weight: 500; letter-spacing: .06em;
+    }
+    .pill-green  { background: rgba(44,74,62,.12); color: var(--green); }
+    .pill-gold   { background: rgba(201,169,110,.15); color: #9a7030; }
+    .pill-blue   { background: rgba(58,92,122,.12); color: #3a5c7a; }
+    .price { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600; color: var(--green-dk); }
+
+    /* ─── FORM ─── */
+    #contact { background: var(--white); }
+    .contact-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 5fr 7fr; gap: 72px; align-items: start; }
+    .contact-info h3 { font-size: 1.5rem; color: var(--green-dk); margin-bottom: 12px; }
+    .contact-info p { font-size: .9rem; color: var(--muted); line-height: 1.7; margin-bottom: 28px; }
+    .contact-detail { display: flex; gap: 12px; margin-bottom: 18px; align-items: flex-start; }
+    .contact-icon {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: rgba(44,74,62,.1); color: var(--green);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .9rem; flex-shrink: 0; margin-top: 2px;
+    }
+    .contact-detail strong { display: block; font-size: .82rem; color: var(--text); margin-bottom: 2px; }
+    .contact-detail span { font-size: .85rem; color: var(--muted); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full { grid-column: 1 / -1; }
+    label { font-size: .78rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+    input, select, textarea {
+      padding: 12px 16px; border: 1.5px solid #e0dbd4; border-radius: 3px;
+      font-family: 'DM Sans', sans-serif; font-size: .9rem; color: var(--text);
+      background: var(--white); transition: border-color .2s, box-shadow .2s;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--green); box-shadow: 0 0 0 3px rgba(44,74,62,.08);
+    }
+    textarea { resize: vertical; min-height: 120px; }
+    .form-submit { margin-top: 8px; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--green-dk); color: rgba(255,255,255,.65);
+      padding: 60px 48px 32px;
+    }
+    .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+    .footer-brand .nav-logo { display: block; margin-bottom: 16px; }
+    .footer-brand p { font-size: .85rem; line-height: 1.7; }
+    .footer-col h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--white); margin-bottom: 16px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col a { color: rgba(255,255,255,.55); text-decoration: none; font-size: .85rem; transition: color .2s; }
+    .footer-col a:hover { color: var(--gold); }
+    .footer-bottom { max-width: 1200px; margin: 0 auto; border-top: 1px solid rgba(255,255,255,.1); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; font-size: .8rem; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      section { padding: 64px 24px; }
+      .hero-inner, .about-grid, .contact-grid, .footer-grid { grid-template-columns: 1fr; }
+      .cards-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .gal-item:first-child { grid-row: auto; }
+    }
+    @media (max-width: 560px) {
+      .cards-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#home">Grandoria</a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#attractions">Attractions</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#packages">Packages</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn btn-gold" href="#contact" style="font-size:.78rem;padding:10px 22px;">Book Now</a>
+  </nav>
+
+  <!-- HOME / HERO -->
+  <section id="home">
+    <div class="hero-pattern"></div>
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="hero-badge"><span></span> Premium Destination Experience</div>
+        <h1 class="hero-title">Luxury <em>Redefined</em><br>in Every Stay</h1>
+        <p class="hero-desc">Experience unparalleled comfort and sophistication at our premium hotel. From elegant suites to world-class amenities, every moment of your stay is crafted to perfection.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#contact">Book Now</a>
+          <a class="btn btn-outline" href="#attractions">View Rooms</a>
+        </div>
+        <div class="hero-amenities">
+          <span class="amenity">Complimentary WiFi</span>
+          <span class="amenity">Valet Parking</span>
+          <span class="amenity">24/7 Room Service</span>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">150</span>
+          <span class="stat-lbl">Luxury Rooms</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">5</span>
+          <span class="stat-lbl">Star Rating</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">24</span>
+          <span class="stat-lbl">Hour Service</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-grid">
+      <div class="about-img-wrap">
+        <div class="about-img">Grandoria&nbsp;Hotel&nbsp;Exterior</div>
+        <div class="about-badge-card">
+          <strong>20+</strong>
+          <span>Years of Excellence</span>
+        </div>
+      </div>
+      <div class="about-text">
+        <p class="section-label">About Grandoria</p>
+        <h2 class="section-title">Where Elegance Meets<br>Unmatched Comfort</h2>
+        <p class="section-sub">Nestled in the heart of the city, Grandoria is a sanctuary of refinement and luxury. Our hotel blends contemporary design with timeless hospitality, creating a destination unlike any other.</p>
+        <ul class="about-points">
+          <li>
+            <div class="about-icon">✦</div>
+            <div>
+              <strong>World-Class Dining</strong>
+              <p>Five signature restaurants offering cuisine from around the globe, helmed by award-winning chefs.</p>
+            </div>
+          </li>
+          <li>
+            <div class="about-icon">✦</div>
+            <div>
+              <strong>Infinity Spa &amp; Wellness</strong>
+              <p>A 10,000 sq ft wellness haven featuring thermal pools, treatment suites, and meditation gardens.</p>
+            </div>
+          </li>
+          <li>
+            <div class="about-icon">✦</div>
+            <div>
+              <strong>Event &amp; Conference Spaces</strong>
+              <p>Elegant ballrooms and boardrooms for intimate gatherings or grand celebrations of up to 500 guests.</p>
+            </div>
+          </li>
+        </ul>
+        <a class="btn btn-primary" href="#attractions" style="margin-top:32px;display:inline-block;">Explore Amenities</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ATTRACTIONS / ROOMS -->
+  <section id="attractions">
+    <div class="attract-header">
+      <div>
+        <p class="section-label">Our Rooms &amp; Suites</p>
+        <h2 class="section-title">A Suite for Every Story</h2>
+      </div>
+      <a class="btn btn-primary" href="#contact">Reserve a Room</a>
+    </div>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-img card-img-1">Superior Room</div>
+        <div class="card-body">
+          <span class="card-tag">Standard</span>
+          <h3 class="card-title">Superior Room</h3>
+          <p class="card-desc">Spacious 40 m² room with floor-to-ceiling windows, king bed, and premium amenities for a comfortable stay.</p>
+          <a class="card-link" href="#contact">Book Now →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img card-img-2">Deluxe Suite</div>
+        <div class="card-body">
+          <span class="card-tag">Deluxe</span>
+          <h3 class="card-title">Deluxe Suite</h3>
+          <p class="card-desc">A 70 m² haven with a separate living area, panoramic city views, marble bathroom, and exclusive butler service.</p>
+          <a class="card-link" href="#contact">Book Now →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img card-img-3">Penthouse Suite</div>
+        <div class="card-body">
+          <span class="card-tag">Exclusive</span>
+          <h3 class="card-title">Penthouse Suite</h3>
+          <p class="card-desc">The pinnacle of luxury — a 150 m² rooftop retreat with a private terrace, hot tub, and 360° skyline views.</p>
+          <a class="card-link" href="#contact">Book Now →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img card-img-4">Rooftop Pool</div>
+        <div class="card-body">
+          <span class="card-tag">Amenity</span>
+          <h3 class="card-title">Rooftop Infinity Pool</h3>
+          <p class="card-desc">Soak in our stunning rooftop pool as the city unfolds beneath you. Open year-round, heated to perfection.</p>
+          <a class="card-link" href="#contact">Inquire →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img card-img-5">Spa &amp; Wellness</div>
+        <div class="card-body">
+          <span class="card-tag">Wellness</span>
+          <h3 class="card-title">Infinity Spa</h3>
+          <p class="card-desc">Rejuvenate with our full-service spa: therapeutic massages, facials, hydrotherapy, and serene relaxation lounges.</p>
+          <a class="card-link" href="#contact">Book Session →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img card-img-6">Fine Dining</div>
+        <div class="card-body">
+          <span class="card-tag">Dining</span>
+          <h3 class="card-title">The Emerald Table</h3>
+          <p class="card-desc">Our flagship restaurant celebrates local ingredients through a modern lens, earning two Michelin stars since 2019.</p>
+          <a class="card-link" href="#contact">Reserve Table →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="gallery-header">
+      <p class="section-label" style="color:var(--gold)">Photo Gallery</p>
+      <h2 class="section-title">Captured Moments</h2>
+      <p class="section-sub">Glimpses of life at Grandoria — from sweeping architecture to intimate corners that take your breath away.</p>
+    </div>
+    <div class="gallery-grid" style="max-width:1200px;margin:0 auto;">
+      <div class="gal-item g1">
+        Lobby & Atrium
+        <div class="gal-overlay"><span>⊕</span></div>
+      </div>
+      <div class="gal-item g2">
+        Deluxe Suite
+        <div class="gal-overlay"><span>⊕</span></div>
+      </div>
+      <div class="gal-item g3">
+        Rooftop Pool
+        <div class="gal-overlay"><span>⊕</span></div>
+      </div>
+      <div class="gal-item g4">
+        Spa Retreat
+        <div class="gal-overlay"><span>⊕</span></div>
+      </div>
+      <div class="gal-item g5">
+        Fine Dining
+        <div class="gal-overlay"><span>⊕</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="packages">
+    <div class="table-wrap">
+      <p class="section-label">Rates &amp; Packages</p>
+      <h2 class="section-title">Choose Your Perfect Stay</h2>
+      <p class="section-sub">Transparent pricing for every occasion — from weekend escapes to extended luxury retreats.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Package</th>
+            <th>Room Type</th>
+            <th>Duration</th>
+            <th>Inclusions</th>
+            <th>Price / Night</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Classic Escape</strong></td>
+            <td>Superior Room</td>
+            <td>1–3 Nights</td>
+            <td>Breakfast for 2, WiFi</td>
+            <td><span class="price">$180</span></td>
+            <td><span class="badge-pill pill-green">Available</span></td>
+          </tr>
+          <tr>
+            <td><strong>Weekend Retreat</strong></td>
+            <td>Deluxe Suite</td>
+            <td>2–4 Nights</td>
+            <td>Breakfast &amp; Dinner, Spa Access, Airport Transfer</td>
+            <td><span class="price">$320</span></td>
+            <td><span class="badge-pill pill-green">Available</span></td>
+          </tr>
+          <tr>
+            <td><strong>Honeymoon Package</strong></td>
+            <td>Penthouse Suite</td>
+            <td>3–7 Nights</td>
+            <td>All Meals, Private Butler, Couples Spa, Candlelight Dinner</td>
+            <td><span class="price">$680</span></td>
+            <td><span class="badge-pill pill-gold">Limited</span></td>
+          </tr>
+          <tr>
+            <td><strong>Business &amp; Meetings</strong></td>
+            <td>Superior Room</td>
+            <td>Flexible</td>
+            <td>Conference Room, Business Breakfast, Express Laundry</td>
+            <td><span class="price">$210</span></td>
+            <td><span class="badge-pill pill-green">Available</span></td>
+          </tr>
+          <tr>
+            <td><strong>Grand Luxury</strong></td>
+            <td>Penthouse Suite</td>
+            <td>7+ Nights</td>
+            <td>All-Inclusive, Dedicated Concierge, Helipad Transfer, Yacht Access</td>
+            <td><span class="price">$950</span></td>
+            <td><span class="badge-pill pill-blue">On Request</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p style="margin-top:16px;font-size:.82rem;color:var(--muted);">* All prices inclusive of taxes. Seasonal surcharges may apply. Contact us for group bookings and special arrangements.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p class="section-label">Reservations &amp; Inquiries</p>
+        <h2 class="section-title">Start Your<br>Grandoria Journey</h2>
+        <p>Ready to experience luxury? Fill in the form and our concierge team will get back to you within 2 hours to confirm your reservation.</p>
+        <div class="contact-detail">
+          <div class="contact-icon">📍</div>
+          <div>
+            <strong>Address</strong>
+            <span>88 Grandoria Boulevard, City Centre, Metro 1000</span>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">📞</div>
+          <div>
+            <strong>Phone</strong>
+            <span>+1 (800) 426-7364</span>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">✉</div>
+          <div>
+            <strong>Email</strong>
+            <span>reservations@grandoria.com</span>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <strong>Check-in / Check-out</strong>
+            <span>3:00 PM / 12:00 NN | 24/7 Front Desk</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="fname">First Name</label>
+            <input type="text" id="fname" name="fname" placeholder="Maria"/>
+          </div>
+          <div class="form-group">
+            <label for="lname">Last Name</label>
+            <input type="text" id="lname" name="lname" placeholder="Santos"/>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="maria@example.com"/>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="+63 912 345 6789"/>
+          </div>
+          <div class="form-group">
+            <label for="checkin">Check-in Date</label>
+            <input type="date" id="checkin" name="checkin"/>
+          </div>
+          <div class="form-group">
+            <label for="checkout">Check-out Date</label>
+            <input type="date" id="checkout" name="checkout"/>
+          </div>
+          <div class="form-group">
+            <label for="guests">Number of Guests</label>
+            <select id="guests" name="guests">
+              <option>1 Guest</option>
+              <option>2 Guests</option>
+              <option>3 Guests</option>
+              <option>4+ Guests</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="package">Package</label>
+            <select id="package" name="package">
+              <option>Classic Escape</option>
+              <option>Weekend Retreat</option>
+              <option>Honeymoon Package</option>
+              <option>Business &amp; Meetings</option>
+              <option>Grand Luxury</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="message">Special Requests / Message</label>
+            <textarea id="message" name="message" placeholder="Tell us about any special requests, dietary needs, or questions..."></textarea>
+          </div>
+          <div class="form-group full form-submit">
+            <button class="btn btn-primary" onclick="alert('Thank you! Your reservation request has been received. Our concierge will contact you within 2 hours.');" style="width:100%;padding:14px;font-size:.88rem;">
+              Send Reservation Request
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="nav-logo" href="#home">Grandoria</a>
+        <p>A sanctuary of luxury and refinement. Where every detail is curated to deliver an unforgettable experience from check-in to check-out.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#attractions">Rooms &amp; Suites</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#packages">Packages &amp; Rates</a></li>
+          <li><a href="#contact">Reservations</a></li>
+          <li><a href="#contact">Dining</a></li>
+          <li><a href="#contact">Spa &amp; Wellness</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cancellation Policy</a></li>
+          <li><a href="#">Accessibility</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 Grandoria Hotel &amp; Suites. All rights reserved.</span>
+      <span style="color:rgba(255,255,255,.35);">Crafted with care for the discerning traveller.</span>
+    </div>
+  </footer>
+
+</body>
+</html>
